@@ -176,6 +176,95 @@ header{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-ite
 
 /* pulse ring on map circles */
 @keyframes ring-pulse{0%{stroke-opacity:0.5;stroke-width:1;}70%{stroke-opacity:0;stroke-width:8;}100%{stroke-opacity:0;stroke-width:8;}}
+
+/* ── ZONE MAP LABELS ── */
+.zone-label{background:transparent;border:none;pointer-events:none;}
+.zlb{display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateY(-110%);}
+.zlb-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;color:rgba(236,234,244,0.7);text-transform:uppercase;white-space:nowrap;text-shadow:0 0 8px rgba(5,5,10,0.9);}
+.zlb-temp{font-family:'Instrument Serif',Georgia,serif;font-size:18px;line-height:1;text-shadow:0 0 12px rgba(5,5,10,1);}
+.zlb-arrow{width:1px;height:14px;background:linear-gradient(to bottom,rgba(236,234,244,0.4),transparent);}
+
+/* ── HOVER TOOLTIP (replaced by zone-float) ── */
+.heat-tip{display:none;}
+
+/* ── ZONE FLOAT WIDGET ── */
+#zone-float{
+  position:fixed;z-index:9990;pointer-events:none;
+  width:240px;
+  background:rgba(5,5,10,0.82);
+  border:1px solid rgba(200,184,255,0.18);
+  backdrop-filter:blur(32px) saturate(1.4);
+  -webkit-backdrop-filter:blur(32px) saturate(1.4);
+  box-shadow:0 0 0 1px rgba(200,184,255,0.06),0 24px 64px rgba(0,0,0,0.7),0 0 40px rgba(200,184,255,0.05);
+  padding:20px;
+  opacity:0;
+  transform:translateY(12px) scale(0.96);
+  transition:opacity 0.35s cubic-bezier(0.16,1,0.3,1),transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  will-change:transform,opacity;
+}
+#zone-float.show{opacity:1;transform:translateY(0) scale(1);}
+.zf-eyebrow{font-family:var(--mono);font-size:7px;letter-spacing:0.3em;color:var(--dimmer);text-transform:uppercase;margin-bottom:10px;}
+.zf-name{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0.04em;color:var(--white);margin-bottom:4px;}
+.zf-temp-row{display:flex;align-items:baseline;gap:6px;margin-bottom:14px;}
+.zf-temp{font-family:var(--serif);font-size:52px;line-height:1;letter-spacing:-0.02em;}
+.zf-unit{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:8px;}
+.zf-uhi{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;color:var(--a1);margin-bottom:16px;}
+.zf-div{height:1px;background:rgba(200,184,255,0.08);margin-bottom:12px;}
+.zf-fc-label{font-family:var(--mono);font-size:7px;letter-spacing:0.22em;color:var(--dimmer);text-transform:uppercase;margin-bottom:8px;}
+.zf-fc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.zf-fc-h{font-family:var(--mono);font-size:8px;color:var(--dim);width:22px;flex-shrink:0;}
+.zf-fc-bar{flex:1;height:3px;background:rgba(255,255,255,0.06);overflow:hidden;}
+.zf-fc-fill{height:100%;width:0%;transition:width 0.8s cubic-bezier(0.16,1,0.3,1);}
+.zf-fc-val{font-family:var(--mono);font-size:8px;width:28px;text-align:right;flex-shrink:0;}
+.zf-badge{display:inline-block;font-family:var(--mono);font-size:7px;letter-spacing:0.12em;padding:2px 8px;border-radius:2px;margin-top:10px;text-transform:uppercase;}
+
+/* cursor glow on zone hover */
+#cur.zone-hover{width:8px;height:8px;box-shadow:0 0 16px 4px rgba(200,184,255,0.5);}
+#cur-ring.zone-hover{width:56px;height:56px;border-color:rgba(200,184,255,0.5);border-width:1px;}
+
+/* ── CUSTOM ZOOM CONTROLS ── */
+#zoom-ctrl{
+  position:absolute;right:24px;bottom:80px;z-index:90;
+  display:flex;flex-direction:column;gap:1px;
+}
+.zc-btn{
+  width:36px;height:36px;
+  background:rgba(5,5,10,0.75);
+  border:1px solid rgba(200,184,255,0.12);
+  backdrop-filter:blur(16px);
+  color:var(--dim);
+  font-family:var(--mono);font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;
+  transition:background 0.25s,border-color 0.3s,color 0.25s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.zc-btn::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(200,184,255,0.15),transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+}
+.zc-btn:hover{background:rgba(200,184,255,0.08);border-color:rgba(200,184,255,0.35);color:var(--white);transform:scale(1.06);}
+.zc-btn:hover::before{opacity:1;}
+.zc-btn:active{transform:scale(0.94);}
+.zc-sep{height:4px;}
+
+/* ── FORECAST OVERLAY ── */
+#forecast-overlay{position:absolute;top:52px;left:0;right:0;bottom:0;z-index:65;background:rgba(5,5,10,0.92);backdrop-filter:blur(24px);display:none;overflow-y:auto;padding:40px;}
+#forecast-overlay.show{display:block;}
+.fo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto;}
+.fo-card{background:rgba(200,184,255,0.04);border:1px solid rgba(200,184,255,0.1);padding:24px;}
+.fo-zone{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;color:#eceaf4;}
+.fo-title{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.25em;color:rgba(236,234,244,0.38);text-transform:uppercase;margin-bottom:24px;}
+
+/* ── ANALYSIS OVERLAY ── */
+#analysis-overlay{position:absolute;top:52px;left:0;right:0;bottom:0;z-index:65;background:rgba(5,5,10,0.92);backdrop-filter:blur(24px);display:none;overflow-y:auto;padding:40px;}
+#analysis-overlay.show{display:block;}
+.an-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px;margin:0 auto;}
+.an-card{background:rgba(200,184,255,0.04);border:1px solid rgba(200,184,255,0.1);padding:24px;}
+.an-val{font-family:'Instrument Serif',Georgia,serif;font-size:48px;line-height:1;margin:8px 0;}
+.an-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.25em;color:rgba(236,234,244,0.38);text-transform:uppercase;}
+.an-sub{font-family:'DM Mono',monospace;font-size:9px;color:rgba(236,234,244,0.5);margin-top:8px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -205,9 +294,9 @@ header{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-ite
     </div>
     <div class="h-right">
       <div class="h-nav">
-        <button class="hn on">Overview</button>
-        <button class="hn">Forecast</button>
-        <button class="hn">Analysis</button>
+        <button class="hn on" data-view="overview">Overview</button>
+        <button class="hn" data-view="forecast">Forecast</button>
+        <button class="hn" data-view="analysis">Analysis</button>
       </div>
       <div class="h-sysid">BLR · SYS-0042</div>
     </div>
@@ -218,6 +307,7 @@ header{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-ite
     <div id="map"></div>
     <div class="map-fade-l"></div>
     <div class="map-fade-tb"></div>
+    <div class="heat-tip" id="heat-tip"></div>
 
     <!-- CENTER HUD -->
     <div id="hud">
@@ -241,6 +331,28 @@ header{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-ite
       <div class="tk-tag">Feed</div>
       <div style="overflow:hidden;flex:1;"><div class="tk-scroll" id="tk-scroll"></div></div>
     </div>
+  </div>
+
+  <!-- ZONE FLOAT WIDGET -->
+  <div id="zone-float">
+    <div class="zf-eyebrow">Urban Heat Zone</div>
+    <div class="zf-name" id="zf-name">—</div>
+    <div class="zf-temp-row">
+      <div class="zf-temp" id="zf-temp">—</div>
+      <div class="zf-unit">°C</div>
+    </div>
+    <div class="zf-uhi" id="zf-uhi"></div>
+    <div class="zf-div"></div>
+    <div class="zf-fc-label">6-Hour Forecast</div>
+    <div id="zf-fc"></div>
+    <div id="zf-badge" class="zf-badge"></div>
+  </div>
+
+  <!-- ZOOM CONTROLS -->
+  <div id="zoom-ctrl">
+    <button class="zc-btn" id="zc-in" title="Zoom in">+</button>
+    <div class="zc-sep"></div>
+    <button class="zc-btn" id="zc-out" title="Zoom out">−</button>
   </div>
 
   <!-- OPEN BUTTONS -->
@@ -301,6 +413,24 @@ header{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-ite
   </div>
 
 </div><!-- /dash -->
+
+<!-- FORECAST OVERLAY -->
+<div id="forecast-overlay">
+  <div style="max-width:900px;margin:0 auto 32px;">
+    <div style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.28em;color:rgba(236,234,244,0.38);text-transform:uppercase;margin-bottom:8px;">6-Hour Zone Forecast</div>
+    <div style="font-family:'Instrument Serif',Georgia,serif;font-size:36px;color:#eceaf4;">Temperature Predictions</div>
+  </div>
+  <div class="fo-grid" id="fo-grid"></div>
+</div>
+
+<!-- ANALYSIS OVERLAY -->
+<div id="analysis-overlay">
+  <div style="max-width:900px;margin:0 auto 32px;">
+    <div style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.28em;color:rgba(236,234,244,0.38);text-transform:uppercase;margin-bottom:8px;">System Analysis</div>
+    <div style="font-family:'Instrument Serif',Georgia,serif;font-size:36px;color:#eceaf4;">Urban Heat Metrics</div>
+  </div>
+  <div class="an-grid" id="an-grid"></div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -390,7 +520,15 @@ setInterval(tick,1000);tick();
 // ────────────────────────────────────────────────────────────
 // NAV
 // ────────────────────────────────────────────────────────────
-document.querySelectorAll('.hn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.hn').forEach(x=>x.classList.remove('on'));this.classList.add('on');}));
+function showView(name){
+  document.querySelectorAll('.hn').forEach(x=>x.classList.remove('on'));
+  document.querySelector(`.hn[data-view="${name}"]`).classList.add('on');
+  document.getElementById('forecast-overlay').classList.remove('show');
+  document.getElementById('analysis-overlay').classList.remove('show');
+  if(name==='forecast'){document.getElementById('forecast-overlay').classList.add('show');buildForecastOverlay();}
+  else if(name==='analysis'){document.getElementById('analysis-overlay').classList.add('show');buildAnalysisOverlay();}
+}
+document.querySelectorAll('.hn').forEach(b=>b.addEventListener('click',function(){showView(this.dataset.view);}));
 
 // ────────────────────────────────────────────────────────────
 // LANDING → DASHBOARD
@@ -407,18 +545,121 @@ document.getElementById('enter-btn').addEventListener('click',()=>{
 // ────────────────────────────────────────────────────────────
 // MAP
 // ────────────────────────────────────────────────────────────
-let map,circles=[],activeZone=null;
+let map,circles=[],labels=[],activeZone=null;
+let floatHideTimer=null;
+
+function showZoneFloat(z,e){
+  const el=document.getElementById('zone-float');
+  const t=liveT(z);
+  document.getElementById('zf-name').textContent=z.name;
+  document.getElementById('zf-temp').textContent=t;
+  document.getElementById('zf-temp').style.color=lvlCol[z.level];
+  document.getElementById('zf-uhi').textContent='UHI  +'+uhi(t)+'°  above rural baseline';
+  // badge
+  const badge=document.getElementById('zf-badge');
+  badge.textContent=z.level;
+  const bdMap={critical:'background:rgba(255,95,95,0.12);color:#ff5f5f;border:1px solid rgba(255,95,95,0.25)',
+               high:'background:rgba(255,159,107,0.1);color:#ff9f6b;border:1px solid rgba(255,159,107,0.22)',
+               moderate:'background:rgba(127,187,255,0.08);color:#7fbbff;border:1px solid rgba(127,187,255,0.18)'};
+  badge.style.cssText+=';'+bdMap[z.level];
+  // forecast bars
+  const fc=document.getElementById('zf-fc');
+  fc.innerHTML='';
+  const rows=[];
+  for(let h=0;h<6;h++){
+    const curve=h<=2?h*.7:-(h-2)*.5;
+    const ft=+(t+curve+(Math.random()-.5)*.3).toFixed(1);
+    const pct=Math.min(100,((ft-34)/12)*100);
+    const col=ft>42?'#ff5f5f':ft>40?'#ff9f6b':'#7fbbff';
+    fc.innerHTML+=`<div class="zf-fc-row">
+      <div class="zf-fc-h">+${h}h</div>
+      <div class="zf-fc-bar"><div class="zf-fc-fill" style="background:${col}" data-w="${pct.toFixed(0)}"></div></div>
+      <div class="zf-fc-val" style="color:${col}">${ft}°</div>
+    </div>`;
+  }
+  // position near cursor
+  positionFloat(e.clientX,e.clientY);
+  el.classList.add('show');
+  // animate bars after paint
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.zf-fc-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+    });
+  });
+  // cursor glow
+  document.getElementById('cur').classList.add('zone-hover');
+  document.getElementById('cur-ring').classList.add('zone-hover');
+  if(floatHideTimer)clearTimeout(floatHideTimer);
+}
+
+function positionFloat(cx,cy){
+  const el=document.getElementById('zone-float');
+  const W=el.offsetWidth||240,H=el.offsetHeight||260;
+  let x=cx+20,y=cy-H/2;
+  if(x+W>window.innerWidth-16)x=cx-W-20;
+  if(y<60)y=60;
+  if(y+H>window.innerHeight-40)y=window.innerHeight-H-40;
+  el.style.left=x+'px';el.style.top=y+'px';
+}
+
+function hideZoneFloat(){
+  floatHideTimer=setTimeout(()=>{
+    document.getElementById('zone-float').classList.remove('show');
+    document.getElementById('cur').classList.remove('zone-hover');
+    document.getElementById('cur-ring').classList.remove('zone-hover');
+  },120);
+}
+
 function initMap(){
   map=L.map('map',{zoomControl:false,attributionControl:false,scrollWheelZoom:true}).setView([12.9716,77.5946],12);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
   ZONES.forEach((z,i)=>{
+    const t=liveT(z);
     const c=L.circle([z.lat,z.lng],{
       radius:z.level==='critical'?1700:z.level==='high'?1300:1000,
       color:lvlCol[z.level],fillColor:lvlCol[z.level],
       fillOpacity:.14,weight:.8,opacity:.5,
     }).addTo(map);
     c.on('click',()=>selectZone(i));
+    c.on('mouseover',(e)=>showZoneFloat(z,e.originalEvent));
+    c.on('mousemove',(e)=>{
+      positionFloat(e.originalEvent.clientX,e.originalEvent.clientY);
+      if(floatHideTimer){clearTimeout(floatHideTimer);floatHideTimer=null;}
+    });
+    c.on('mouseout',()=>hideZoneFloat());
     circles.push(c);
+    // zone label
+    const lbl=L.marker([z.lat,z.lng],{
+      icon:L.divIcon({
+        className:'zone-label',
+        html:`<div class="zlb">
+          <div class="zlb-name">${z.name}</div>
+          <div class="zlb-temp" style="color:${lvlCol[z.level]}">${t}°</div>
+          <div class="zlb-arrow"></div>
+        </div>`,
+        iconSize:[120,60],iconAnchor:[60,0],
+      }),
+      interactive:false,
+    }).addTo(map);
+    labels.push({marker:lbl,zone:i});
+  });
+  // zoom controls
+  document.getElementById('zc-in').addEventListener('click',()=>map.zoomIn());
+  document.getElementById('zc-out').addEventListener('click',()=>map.zoomOut());
+}
+
+function refreshLabels(){
+  labels.forEach(({marker,zone})=>{
+    const z=ZONES[zone];const t=liveT(z);
+    marker.setIcon(L.divIcon({
+      className:'zone-label',
+      html:`<div class="zlb">
+        <div class="zlb-name">${z.name}</div>
+        <div class="zlb-temp" style="color:${lvlCol[z.level]}">${t}°</div>
+        <div class="zlb-arrow"></div>
+      </div>`,
+      iconSize:[120,60],iconAnchor:[60,0],
+    }));
   });
 }
 
@@ -595,6 +836,78 @@ function buildTicker(){
 }
 
 // ────────────────────────────────────────────────────────────
+// FORECAST OVERLAY
+// ────────────────────────────────────────────────────────────
+function buildForecastOverlay(){
+  const el=document.getElementById('fo-grid');
+  el.innerHTML='';
+  ZONES.forEach(z=>{
+    const base=liveT(z);
+    let rows='';
+    for(let h=0;h<6;h++){
+      const curve=h<=2?h*.7:-(h-2)*.5;
+      const t=+(base+curve+(Math.random()-.5)*.4).toFixed(1);
+      const pct=Math.min(100,((t-34)/12)*100);
+      const col=t>42?'#ff5f5f':t>40?'#ff9f6b':'#7fbbff';
+      rows+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--dim);width:24px">+${h}h</div>
+        <div style="flex:1;height:10px;background:rgba(255,255,255,0.04);position:relative;">
+          <div style="height:100%;width:${pct}%;background:${col};opacity:0.8;transition:width 0.8s"></div>
+        </div>
+        <div style="font-family:var(--mono);font-size:9px;color:${col};width:34px;text-align:right">${t}°</div>
+      </div>`;
+    }
+    el.innerHTML+=`<div class="fo-card">
+      <div class="fo-title">Zone Forecast</div>
+      <div class="fo-zone" style="color:${lvlCol[z.level]}">${z.name}</div>
+      ${rows}
+    </div>`;
+  });
+}
+
+// ────────────────────────────────────────────────────────────
+// ANALYSIS OVERLAY
+// ────────────────────────────────────────────────────────────
+function buildAnalysisOverlay(){
+  const temps=ZONES.map(z=>liveT(z));
+  const peak=Math.max(...temps);
+  const avg=(temps.reduce((a,b)=>a+b,0)/temps.length).toFixed(1);
+  const uhiVal=+(peak-BASELINE).toFixed(1);
+  const el=document.getElementById('an-grid');
+  el.innerHTML=`
+    <div class="an-card">
+      <div class="an-label">Peak Surface Temp</div>
+      <div class="an-val" style="color:#ff5f5f">${peak}°C</div>
+      <div class="an-sub">Whitefield · Critical zone<br>+${(peak-avg).toFixed(1)}°C above city avg</div>
+    </div>
+    <div class="an-card">
+      <div class="an-label">UHI Intensity</div>
+      <div class="an-val" style="color:#c8b8ff">+${uhiVal}°C</div>
+      <div class="an-sub">Above rural baseline of ${BASELINE}°C<br>2 critical zones active</div>
+    </div>
+    <div class="an-card">
+      <div class="an-label">City Average Temp</div>
+      <div class="an-val" style="color:#ff9f6b">${avg}°C</div>
+      <div class="an-sub">Across 6 monitored zones<br>+2.1°C vs 5-year mean</div>
+    </div>
+    <div class="an-card">
+      <div class="an-label">At-Risk Population</div>
+      <div class="an-val" style="color:#7fbbff">8.4M</div>
+      <div class="an-sub">In high + critical zones<br>14 cooling centres open</div>
+    </div>
+    <div class="an-card">
+      <div class="an-label">Green Cover</div>
+      <div class="an-val" style="color:#4caf76">18.3%</div>
+      <div class="an-sub">Down 2.1% from last year<br>Target: 33% by 2030</div>
+    </div>
+    <div class="an-card">
+      <div class="an-label">ML Confidence</div>
+      <div class="an-val" style="color:#c8b8ff">91.4%</div>
+      <div class="an-sub">Random Forest v2.4<br>Last calibrated: today</div>
+    </div>`;
+}
+
+// ────────────────────────────────────────────────────────────
 // INIT
 // ────────────────────────────────────────────────────────────
 function buildAll(){
@@ -613,6 +926,7 @@ async function fetchHeat(){
     const d=await(await fetch(API+'/api/heatdata')).json();
     d.forEach((z,i)=>{if(ZONES[i]){ZONES[i].base=z.temp;ZONES[i].level=z.level;}});
     buildZoneList();
+    if(labels.length)refreshLabels();
     // update HUD if a zone is active
     if(activeZone!==null){
       const z=ZONES[activeZone];const t=liveT(z);
